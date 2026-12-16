@@ -2,20 +2,22 @@
 """Builds harshalisaigal.com. Run from anywhere:  python3 src/build.py
 Writes every page into the folder above this script.
 
-The site is a bookcase: navy cubbies in a blue frame, decorated spines, and each
-page is a book with its own cover (COVERS). The plain spines are drawn in script.js.
+The idea: one calm shelf on a quiet page. The home page is a sentence, a photo, four
+books and a way to write. Two fonts, and one palette: navy, cobalt, pale blue, marigold.
 
-Photo: save a portrait as photo.jpg in the repo root and rebuild. Until then the About me
-book stands in the photo cubby on the home page."""
+Photo: save a portrait as photo.jpg in the repo root and rebuild. Without it the home page
+is text only. `--preview` shows the empty photo space instead: localhost only, never publish it."""
 import hashlib
-import math
 import os
+import sys
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "harshalisaigal70@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/harshali-saigal-41b6a723a/"
 GITHUB = "https://github.com/harshali0107"
 SITE = "https://harshalisaigal.com/"
+HAS_PHOTO = os.path.exists(os.path.join(OUT, "photo.jpg"))
+PREVIEW = "--preview" in sys.argv and not HAS_PHOTO
 
 
 def v(name):
@@ -24,66 +26,41 @@ def v(name):
         return f"{name}?v={hashlib.md5(fh.read()).hexdigest()[:8]}"
 
 
-HAS_PHOTO = os.path.exists(os.path.join(OUT, "photo.jpg"))
+MENU = [("index.html#work", "Work"), ("about.html", "About"), ("notebook.html", "Notebook"), ("contact.html", "Contact")]
+TITLES = {"about.html": "About", "arifac.html": "ARIFAC", "policy.html": "Policy &amp; RegTech", "departurekit.html": "DepartureKit",
+          "xircls.html": "XIRCLS", "notebook.html": "Notebook", "contact.html": "Contact"}
 
-# page registry: file, spine title, short title, cover colour, text on it
-PAGES_META = [
-    ("about.html",        "About me",         "About me",             "#b8442f", "#fdf3e2"),
-    ("arifac.html",       "ARIFAC",           "ARIFAC",               "#2f57c4", "#fdf3e2"),
-    ("policy.html",       "Policy &amp; RegTech", "Policy &amp; RegTech", "#7d2b2d", "#fdf3e2"),
-    ("departurekit.html", "DepartureKit",     "DepartureKit",         "#a9c3d9", "#15182b"),
-    ("xircls.html",       "XIRCLS",           "XIRCLS",               "#efe1c6", "#15182b"),
-    ("notebook.html",     "The Notebook",     "The Notebook",         "#5b2231", "#fdf3e2"),
-    ("offduty.html",      "Off the clock",    "Off the clock",        "#23594f", "#fdf3e2"),
-    ("contact.html",      "Write to me",      "Write to me",          "#e0a045", "#15182b"),
+# the four books: file, title, one line, when
+WORK = [
+    ("arifac.html", "ARIFAC", "India’s FIU-IND-backed platform against money laundering. I helped take it from an early idea to 150+ member institutions."),
+    ("policy.html", "Policy &amp; RegTech", "Consultations with RBI, FIU-IND and UIDAI, and a RegTech committee I grew from 28 members to 76."),
+    ("departurekit.html", "DepartureKit", "My own venture: ready-packed kits for students and professionals moving abroad."),
+    ("xircls.html", "XIRCLS", "Market research and growth, working beside the founders of a martech startup."),
 ]
-IDX = {p[0]: i for i, p in enumerate(PAGES_META)}
+CASES = [w[0] for w in WORK]
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Anton&family=Limelight&family=Unbounded:wght@700&family=Abril+Fatface&family=Rye&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">')
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315182b'/%3E"
-           "%3Crect x='10' y='12' width='13' height='44' fill='%23f0a63a'/%3E%3Crect x='23' y='20' width='11' height='36' fill='%232f57c4'/%3E"
-           "%3Cpath d='M38 22l10-3 9 34-10 3z' fill='%23b8442f'/%3E%3Crect y='56' width='64' height='8' fill='%23465a92'/%3E%3C/svg%3E")
+           "%3Crect x='12' y='12' width='14' height='42' fill='%23f0a63a'/%3E%3Crect x='26' y='20' width='12' height='34' fill='%232f57c4'/%3E"
+           "%3Crect x='38' y='16' width='14' height='38' fill='%23d3def5'/%3E%3C/svg%3E")
 
 
-# ------------------------------------------------------------------ covers (212 x 300)
-def _t(font, size, y, fill, text, x=106):
-    return f'<text x="{x}" y="{y}" text-anchor="middle" font-family="{font}" font-size="{size}" fill="{fill}">{text}</text>'
+# ------------------------------------------------------------------ covers (212 x 300): same font, same palette, one shape each
+def _title(text, fill, size=32):
+    return f'<text x="22" y="52" font-family="Gloock" font-size="{size}" fill="{fill}">{text}</text>'
 
 
-def _ring(n, r, cx, cy, q, fill):
-    return "".join(f'<circle cx="{cx + r * math.cos(i / n * math.tau - math.pi / 2):.1f}" cy="{cy + r * math.sin(i / n * math.tau - math.pi / 2):.1f}" r="{q}" fill="{fill}"/>' for i in range(n))
-
-
-_bg = '<rect width="212" height="300" fill="{}"/>'.format
 COVERS = {
-    "about": _bg("#b8442f") + '<path d="M106 112l44 92-30 66H92l-28-66z" fill="#f3ead9"/><path d="M106 112v92" stroke="#b8442f" stroke-width="4"/><circle cx="106" cy="208" r="9" fill="#b8442f"/><path d="M84 270h44v30H84z" fill="#e0a045"/>' + _t("Gloock", 34, 66, "#f3ead9", "About me"),
-    "arifac": _bg("#2f57c4") + "".join(f'<path d="M{i * 9.6:.1f} 300Q{i * 9.6:.1f} 190 106 148" stroke="#f3ead9" stroke-width="2.4" fill="none"/>' for i in range(23)) + '<circle cx="106" cy="138" r="30" fill="#f0a63a"/>' + _t("Anton", 62, 84, "#f3ead9", "ARIFAC"),
-    "certs": _bg("#e0a045") + '<path d="M0 300V250H53V212H106V174H159V136H212V300Z" fill="#5b2231"/><circle cx="184" cy="112" r="17" fill="#f3ead9"/>' + _t("Abril Fatface", 28, 48, "#5b2231", "Certifications") + _t("Abril Fatface", 22, 76, "#5b2231", "from scratch"),
-    "finsight": _bg("#1f5248") + '<circle cx="106" cy="186" r="46" fill="#e5b85c"/>' + _ring(8, 72, 106, 186, 13, "#f3ead9") + _t("Limelight", 39, 70, "#f3ead9", "FinSight"),
-    "policy": _bg("#7d2b2d") + _t("Gloock", 250, 262, "#e9a77c", "§") + '<rect y="20" width="212" height="54" fill="#f3ead9"/>' + _t("Gloock", 24, 55, "#7d2b2d", "Policy &amp; RegTech"),
-    "departurekit": _bg("#a9c3d9") + '<circle cx="158" cy="112" r="26" fill="#f0a63a"/><path d="M80 168V146h52v22" fill="none" stroke="#3a1a2a" stroke-width="8"/><rect x="30" y="166" width="152" height="104" fill="#b8442f"/><path d="M58 166v104M154 166v104" stroke="#f3d9ae" stroke-width="9"/><rect y="270" width="212" height="30" fill="#1d2b57"/>' + _t("Rye", 25, 56, "#1d2b57", "Departure") + _t("Rye", 25, 86, "#1d2b57", "Kit"),
-    "xircls": _bg("#efe1c6") + '<g fill="none" stroke-width="15"><circle cx="78" cy="148" r="50" stroke="#2f57c4"/><circle cx="134" cy="148" r="50" stroke="#b8442f"/><circle cx="106" cy="198" r="50" stroke="#15182b"/></g>' + _t("Unbounded", 28, 58, "#15182b", "XIRCLS"),
-    "notebook": _bg("#5b2231") + '<g transform="translate(46 98) scale(.68)"><rect x="20" width="140" height="274" rx="20" fill="#d98a6a"/><rect x="34" y="16" width="42" height="42" rx="12" fill="#5b2231"/><circle cx="55" cy="37" r="11" fill="#f3ead9"/><path d="M98 120l62 34v82H60v-82z" transform="rotate(9 110 180)" fill="#f3ead9"/><circle cx="106" cy="152" r="6" fill="#15182b"/></g>' + _t("Abril Fatface", 33, 62, "#e9a77c", "Notebook"),
-    "offduty": _bg("#23594f") + '<path d="M106 132v-12a13 13 0 1 1 13-13" fill="none" stroke="#e5b85c" stroke-width="6"/><path d="M106 130L24 178h164z" fill="none" stroke="#e5b85c" stroke-width="7" stroke-linejoin="round"/><path d="M58 178h96l14 122H44z" fill="#d98a6a"/><path d="M84 178h44l-22 36z" fill="#23594f"/><path d="M106 214v86" stroke="#23594f" stroke-width="4"/>' + _t("Limelight", 27, 60, "#f3ead9", "Off the clock"),
-    "contact": _bg("#e0a045") + '<rect x="24" y="128" width="164" height="112" fill="#f3ead9"/><path d="M24 128l82 66 82-66" fill="none" stroke="#b8442f" stroke-width="6"/><circle cx="106" cy="196" r="17" fill="#b8442f"/>' + _t("Gloock", 32, 66, "#15182b", "Write to me"),
+    "arifac.html": '<rect width="212" height="300" fill="#2f57c4"/>' + "".join(f'<path d="M{i * 17.7:.1f} 300Q{i * 17.7:.1f} 205 106 165" stroke="#fff" stroke-width="2" fill="none"/>' for i in range(13)) + '<circle cx="106" cy="158" r="22" fill="#f0a63a"/>' + _title("ARIFAC", "#fff"),
+    "policy.html": '<rect width="212" height="300" fill="#d3def5"/><text x="106" y="262" text-anchor="middle" font-family="Gloock" font-size="200" fill="#2f57c4">§</text>' + _title("Policy", "#15182b"),
+    "departurekit.html": '<rect width="212" height="300" fill="#f0a63a"/><path d="M82 172v-24h48v24" fill="none" stroke="#15182b" stroke-width="8"/><rect x="34" y="170" width="144" height="98" fill="#15182b"/><path d="M62 170v98M150 170v98" stroke="#f0a63a" stroke-width="7"/>' + _title("DepartureKit", "#15182b", 29),
+    "xircls.html": '<rect width="212" height="300" fill="#fff"/><g fill="none" stroke-width="13"><circle cx="82" cy="168" r="42" stroke="#2f57c4"/><circle cx="130" cy="168" r="42" stroke="#15182b"/><circle cx="106" cy="210" r="42" stroke="#f0a63a"/></g>' + _title("XIRCLS", "#15182b"),
 }
 
 
-def cover(key):
-    return f'<svg viewBox="0 0 212 300" aria-hidden="true">{COVERS[key]}<rect width="7" height="300" fill="#000" opacity=".18"/></svg>'
-
-
-# ------------------------------------------------------------------ things that sit on the shelves
-CASE = '<svg width="210" height="170" viewBox="0 0 210 170" aria-hidden="true"><path d="M70 44V14h70v30" fill="none" stroke="#e5b85c" stroke-width="9"/><rect y="42" width="210" height="128" fill="#b8442f"/><path d="M42 42v128M168 42v128" stroke="#f3d9ae" stroke-width="12"/><rect x="82" y="84" width="46" height="30" fill="#f3ead9"/><path d="M90 94h30M90 103h20" stroke="#2f57c4" stroke-width="3"/></svg>'
-PHONE = '<svg width="180" height="290" viewBox="0 0 180 290" aria-hidden="true"><rect x="20" width="140" height="274" rx="20" fill="#d98a6a"/><rect x="34" y="16" width="42" height="42" rx="12" fill="#5b2231"/><circle cx="55" cy="37" r="11" fill="#f3ead9"/><path d="M98 120l62 34v82H60v-82z" transform="rotate(9 110 180)" fill="#f3ead9"/><circle cx="106" cy="152" r="6" fill="#15182b"/><text x="106" y="212" transform="rotate(9 110 180)" text-anchor="middle" font-family="Gloock" font-size="44" fill="#b8442f">₹₹₹</text><rect y="274" width="180" height="16" fill="#23594f"/></svg>'
-CUP = '<svg width="190" height="260" viewBox="0 0 190 260" aria-hidden="true"><path d="M52 150L34 22l14-18 10 16 20 130z" fill="#e0a045"/><path d="M34 22L48 4l10 16z" fill="#f3d9ae"/><path d="M84 150V30h20v120z" fill="#2f57c4"/><path d="M84 30l10-26 10 26z" fill="#f3ead9"/><path d="M116 150l22-112 18 4-20 108z" fill="#b8442f"/><path d="M138 38l14-24 4 28z" fill="#e5b85c"/><path d="M30 136h130l-12 124H42z" fill="#efe1c6"/><path d="M33 168h124M40 232h110" stroke="#2f57c4" stroke-width="7"/><path d="M42 200q13-16 26 0t26 0 26 0 26 0" stroke="#b8442f" stroke-width="5" fill="none"/></svg>'
-CLOTH = '<svg width="220" height="210" viewBox="0 0 220 210" aria-hidden="true"><path d="M8 210v-34q0-12 12-12h180q12 0 12 12v34z" fill="#23594f"/><path d="M14 164v-30q0-12 12-12h172q12 0 12 12v30z" fill="#e0a045"/><path d="M30 122v42M58 122v42M86 122v42M114 122v42M142 122v42M170 122v42M196 122v42" stroke="#5b2231" stroke-width="5"/><path d="M6 122V92q0-12 12-12h178q12 0 12 12v30z" fill="#b8442f"/><path d="M20 101h176" stroke="#f3d9ae" stroke-width="6" stroke-dasharray="6 10"/><path d="M18 80V52q0-12 12-12h164q12 0 12 12v28z" fill="#2f57c4"/><path d="M84 40q28 30 56 0z" fill="#15182b"/></svg>'
-
-
-def books(fill, cls="", kind="fill"):
-    """An empty cubby that script.js fills with spines. fill = share of the width; kind='lean' for two leaning books."""
-    return f'<div class="c books {cls}" data-{kind}="{fill}" aria-hidden="true"></div>'
+def cover(f):
+    return f'<svg class="cover" viewBox="0 0 212 300" aria-hidden="true">{COVERS[f]}<rect width="6" height="300" fill="#000" opacity=".16"/></svg>'
 
 
 def head(title, desc, path="index.html"):
@@ -99,70 +76,53 @@ def head(title, desc, path="index.html"):
   <meta property="og:description" content="{desc}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}share.jpg">
+  <meta property="og:image" content="{SITE}{v("share.jpg")}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{url}">
-  <meta name="theme-color" content="#465a92">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="{FAVICON}">
   {FONTS}
   <link rel="stylesheet" href="{v("style.css")}">
 </head>'''
 
 
-def links_line():
-    return f'<a class="ln" href="{LINKEDIN}">LinkedIn</a><a class="ln" href="{GITHUB}">GitHub</a>'
-
-
-def topbar(home=False):
-    r = "" if home else "index.html"
-    return f'''<header class="row top-row">
-    {books(1.5, "hide")}
-    <div class="c top w"><a class="name" href="index.html">Harshali Saigal</a>
-      <nav aria-label="Main"><a href="{r}#work">Work</a><a href="{r}#hand">For founders</a><a href="notebook.html">Notebook</a><a href="offduty.html">Off the clock</a><a href="about.html">About</a><a href="contact.html">Write to me</a></nav></div>
-  </header>'''
+def topbar(current=""):
+    on = "index.html#work" if current in CASES else current
+    links = "".join(f'<a href="{h.replace("index.html", "") if current == "index.html" else h}"{" aria-current=true" if h == on else ""}>{t}</a>' for h, t in MENU)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top"><a class="name" href="index.html">Harshali Saigal</a><nav aria-label="Main">{links}</nav></header>'''
 
 
 def footer():
-    return f'''<footer class="foot"><span>© <span id="year">2026</span> Harshali Saigal</span><span>Mumbai, open to relocation</span><span class="foot-links"><a href="mailto:{EMAIL}">Email</a><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></span></footer>'''
+    return f'''<footer class="wrap foot"><span>© <span id="year">2026</span> Harshali Saigal, Mumbai</span><span class="foot-links"><a href="mailto:{EMAIL}">Email</a><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></span></footer>
+  <script src="{v("script.js")}"></script>'''
 
 
 def page(f, kicker, h1, standfirst, meta, body, desc):
-    """An inner page: a band in the book's cover colour, then the pile of books (nav) beside the open page."""
-    i = IDX[f]
-    _, _, short, col, on = PAGES_META[i]
-    nxt = PAGES_META[(i + 1) % len(PAGES_META)]
-    pile = "".join(
-        f'<li><a href="{p}" style="--b:{c};--o:{o}"{" aria-current=page" if p == f else ""}>{lab}</a></li>' for p, lab, _, c, o in PAGES_META)
-    meta_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
-    return head(f"{short} · Harshali Saigal", desc, f) + f'''
-<body class="inner" style="--b:{col};--o:{on}">
-  <a class="skip" href="#main">Skip to content</a>
-  {topbar()}
+    """An inner page. The four case pages also get their cover, and a link to the next book."""
+    case = f in CASES
+    meta_html = "".join(f"<div><dt>{k}</dt><dd>{val}</dd></div>" for k, val in meta)
+    nxt = ""
+    if case:
+        n = WORK[(CASES.index(f) + 1) % len(WORK)]
+        nxt = f'<nav class="wrap next" aria-label="More work"><a href="{n[0]}"><small>Next</small>{n[1]}</a><a class="all" href="index.html#work">All work</a></nav>'
+    return head(f"{TITLES[f]} · Harshali Saigal", desc, f) + f'''
+<body class="inner">
+  {topbar(f)}
   <main id="main">
-    <div class="row title-row">
-      <div class="c say jacket w">
-        <p class="kicker">{kicker}</p>
-        <h1>{h1}</h1>
-        <p class="standfirst">{standfirst}</p>
-      </div>
-      <div class="c face hide">{cover(f.replace(".html", ""))}</div>
-    </div>
-    <div class="row read-row">
-      <nav class="c pile" aria-label="All the books"><ol>{pile}</ol></nav>
-      <article class="c paper">
-        {f'<dl class="meta">{meta_html}</dl>' if meta else ""}
-        <div class="prose">
+    <header class="wrap title{" has-cover" if case else ""}">
+      <div><p class="kicker">{kicker}</p><h1>{h1}</h1><p class="lead">{standfirst}</p></div>
+      {f'<div class="stand">{cover(f)}</div>' if case else ""}
+    </header>
+    <div class="wrap read">
+      {f'<dl class="meta">{meta_html}</dl>' if meta else ""}
+      <article class="prose">
         {body}
-        </div>
       </article>
     </div>
-    <nav class="row next-row" aria-label="Next page">
-      {books(.9, "hide")}
-      <a class="c say next w" href="{nxt[0]}"><small>Next book</small><span>{nxt[2]}</span></a>
-    </nav>
+    {nxt}
   </main>
   {footer()}
-  <script src="{v("script.js")}"></script>
 </body>
 </html>
 '''
@@ -174,7 +134,7 @@ def h2(n, t, id_=None):
 
 
 def aside(label, text):
-    return f'<aside class="margin"><b>{label}</b>{text}</aside>'
+    return f'<aside class="margin"><b>{label}</b> {text}</aside>'
 
 
 P = {}
@@ -186,7 +146,7 @@ P["about.html"] = page("about.html", "About",
     [("Now", "Senior Executive, IAMAI"), ("Based in", "Mumbai, open to relocation"), ("Looking for", "Product, strategy or growth, close to a founder")],
     f'''
     {h2("01", "What I care about")}
-    <p class="dropcap">I like taking something complicated and making it feel simple for the person on the other side. At ARIFAC that meant a certification programme, a learning platform and member portals for compliance teams across India. I designed them myself, and that’s where I fell in love with product design.</p>
+    <p>I like taking something complicated and making it feel simple for the person on the other side. At ARIFAC that meant a certification programme, a learning platform and member portals for compliance teams across India. I designed them myself, and that’s where I fell in love with product design.</p>
 
     {h2("02", "How I think")}
     <p>I studied liberal arts so I could take economics, marketing and psychology together. Behavioural economics is where they meet, and it’s still the lens I use most: people rarely choose the way the models say they will, and the interesting work is in finding out why. I keep what I write about it in <a href="notebook.html">the notebook</a>.</p>
@@ -207,8 +167,25 @@ P["about.html"] = page("about.html", "About",
       <li>Analysing &amp; Visualising Data with Power BI <span>Skill Nation</span></li>
     </ul>
 
-    {h2("05", "The rest")}
-    <p>I love stationery, fashion runs in my blood and I collect books. That’s all <a href="offduty.html">off the clock</a>. If you’d like to work together, <a href="contact.html">write to me</a>.</p>
+    {h2("05", "Stationery", "offclock")}
+    <p>I love stationery: good paper, a pen that writes the way it should, a notebook I’m almost too fond of to start. The blue running through this site is the colour of fountain-pen ink.</p>
+
+    {h2("06", "Fashion")}
+    <p>Fashion runs in my blood. I style everything I wear, and putting an outfit together feels a lot like building a product: you start with pieces that already exist and keep arranging them until they say something true about the person wearing them.</p>
+    <p>If I had the capital, I’d start my own clothing label. I think about what it would be more often than I’d admit.</p>
+
+    {h2("07", "Books")}
+    <p>I collect them, which is why my work sits on <a href="index.html#work">a shelf</a>.</p>
+
+    {h2("08", "Things I’ve organised")}
+    <ul class="plainlist">
+      <li>Marketing &amp; PR Head, campaigns and partnerships <span>TEDxNMIMS</span></li>
+      <li>A beach clean-up after Ganesh Visarjan, and a conservation drive at Aarey Forest <span>Millennium Fellowship</span></li>
+      <li>A food donation drive for underprivileged children <span>Lions Club</span></li>
+    </ul>
+    
+
+    <p>If you’d like to work together, <a href="contact.html">write to me</a>.</p>
     ''',
     "About Harshali Saigal: builds new programmes and products in Indian fintech and BFSI. Mumbai, open to relocation.")
 
@@ -216,10 +193,10 @@ P["about.html"] = page("about.html", "About",
 P["arifac.html"] = page("arifac.html", "IAMAI · 2024 – now",
     "ARIFAC, <em>from an early idea to a national platform.</em>",
     "ARIFAC is the FIU-IND-backed alliance through which India’s banks, NBFCs, payment companies and fintechs work together against money laundering and terror financing. I’ve helped build it from the start.",
-    [("Role", "Senior Executive, promoted from Executive"), ("Members", "150+ reporting entities"), ("Revenue", "₹3 Cr+, with a ₹10 Cr pipeline for FY 2026–27")],
+    [("Role", "Senior Executive, promoted from Executive"), ("Members", "150+ reporting entities"), ("Revenue", "₹3 Cr+, with a ₹10 Cr pipeline for <span style=\"white-space:nowrap\">FY 2026–27</span>")],
     f'''
     {h2("01", "The starting point")}
-    <p class="dropcap">The institutions that report financial crime under India’s anti-money-laundering law needed one place to build skills, compare notes and talk to regulators. How well they do that is part of how India is judged against FATF’s global standards. When I picked ARIFAC up it was an early idea with that brief and not much else.</p>
+    <p>The institutions that report financial crime under India’s anti-money-laundering law needed one place to build skills, compare notes and talk to regulators. How well they do that is part of how India is judged against FATF’s global standards. When I picked ARIFAC up it was an early idea with that brief and not much else.</p>
 
     {h2("02", "A model that pays for itself")}
     <p>I helped shape how ARIFAC earns: membership, certification, learning programmes, events and partnerships. Each one gives a different kind of institution a reason to join. Today ARIFAC has more than 150 member institutions and ₹3 Cr+ in revenue, with a ₹10 Cr pipeline for FY 2026–27.</p>
@@ -247,7 +224,7 @@ P["policy.html"] = page("policy.html", "Fintech Convergence Council · 2024 – 
     f'''
     {h2("01", "The RegTech Committee")}
     {aside("28 → 76", "members since I took it on")}
-    <p class="dropcap">I lead the RegTech Committee of the Fintech Convergence Council. I grew it from 28 members to 76 and split it into sub-groups on identity and privacy, cybersecurity, financial crime and sanctions screening, so members spend their time on the problems they actually share. I also manage the Credit Bureaus Committee, which takes up policy issues between the bureaus and the lending industry.</p>
+    <p>I lead the RegTech Committee of the Fintech Convergence Council. I grew it from 28 members to 76 and split it into sub-groups on identity and privacy, cybersecurity, financial crime and sanctions screening, so members spend their time on the problems they actually share. I also manage the Credit Bureaus Committee, which takes up policy issues between the bureaus and the lending industry.</p>
 
     {h2("02", "Writing to regulators")}
     <p>I’ve drafted and submitted more than 12 policy representations and consultation responses, on co-lending, KYC and CKYCR, merchant KYC, mule accounts, Aadhaar and the DPDP Rules 2025.</p>
@@ -269,7 +246,7 @@ P["departurekit.html"] = page("departurekit.html", "My own venture",
     [("Role", "Founder"), ("For", "Students and professionals moving abroad"), ("What", "Setup kits")],
     f'''
     {h2("01", "Where it started")}
-    <p class="dropcap">It started at home. When my sister moved to Dubai, I watched my mother collect things for her and pack them up, the familiar things that are hard to find when you’re setting up somewhere new. Then she did it again every time my sister came home and flew back. The same list, the same packing, every trip.</p>
+    <p>It started at home. When my sister moved to Dubai, I watched my mother collect things for her and pack them up, the familiar things that are hard to find when you’re setting up somewhere new. Then she did it again every time my sister came home and flew back. The same list, the same packing, every trip.</p>
 
     {h2("02", "The idea")}
     <p>I figured a lot of families were doing exactly the same thing. DepartureKit turns that list into a ready kit for university students and young professionals moving abroad, so setting up base is one less thing for them to worry about, and one less thing for their mothers to pack.</p>
@@ -286,7 +263,7 @@ P["xircls.html"] = page("xircls.html", "XIRCLS · June 2023 – January 2024",
     [("Role", "Marketing Research &amp; Development Intern"), ("Company", "XIRCLS, a martech startup"), ("Years", "Jun 2023 – Jan 2024")],
     f'''
     {h2("01", "The work")}
-    <p class="dropcap">XIRCLS helps businesses find and keep customers through collaborative marketing. I worked closely with its founders on market research and on growth and product strategy, taking what we learned about customers and turning it into positioning and campaigns.</p>
+    <p>XIRCLS helps businesses find and keep customers through collaborative marketing. I worked closely with its founders on market research and on growth and product strategy, taking what we learned about customers and turning it into positioning and campaigns.</p>
     <p>Client acquisition went up 20% over the six months I was there.</p>
 
     {h2("02", "The team")}
@@ -301,7 +278,7 @@ P["notebook.html"] = page("notebook.html", "The Notebook",
     [],
     f'''
     {h2("01", "Why behavioural economics")}
-    <p class="dropcap">Classical economics assumes people weigh their options and pick the best one. In real life we stick with defaults, copy the people around us and sometimes want something more because it costs more. Behavioural economics takes those habits seriously, and I bring it to almost everything, from a sign-up screen to a policy consultation.</p>
+    <p>Classical economics assumes people weigh their options and pick the best one. In real life we stick with defaults, copy the people around us and sometimes want something more because it costs more. Behavioural economics takes those habits seriously, and I bring it to almost everything, from a sign-up screen to a policy consultation.</p>
 
     {h2("02", "The pieces")}
     <article class="entry">
@@ -319,32 +296,6 @@ P["notebook.html"] = page("notebook.html", "The Notebook",
     ''',
     "What Harshali analyses, researches and writes, mostly through the lens of behavioural economics.")
 
-# ------------------------------------------------------------------ off duty
-P["offduty.html"] = page("offduty.html", "Off the clock",
-    "The rest <em>of me.</em>",
-    "The parts a CV has no room for.",
-    [],
-    f'''
-    {h2("01", "Stationery")}
-    <p class="dropcap">I love stationery: good paper, a pen that writes the way it should, a notebook I’m almost too fond of to start. The blue running through this site is the colour of fountain-pen ink.</p>
-
-    {h2("02", "Fashion")}
-    <div class="swatch-row" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p>Fashion runs in my blood. I style everything I wear, and putting an outfit together feels a lot like building a product: you start with pieces that already exist and keep arranging them until they say something true about the person wearing them.</p>
-    <p>If I had the capital, I’d start my own clothing label. I think about what it would be more often than I’d admit.</p>
-
-    {h2("03", "Books")}
-    <p>I collect them, which is why this whole site is a <a href="index.html">bookcase</a>.</p>
-
-    {h2("04", "Things I’ve organised")}
-    <ul class="plainlist">
-      <li>Marketing &amp; PR Head, campaigns and partnerships <span>TEDxNMIMS</span></li>
-      <li>A beach clean-up after Ganesh Visarjan, and a conservation drive at Aarey Forest <span>Millennium Fellowship</span></li>
-      <li>A food donation drive for underprivileged children <span>Lions Club</span></li>
-    </ul>
-    ''',
-    "Harshali off the clock: stationery, fashion, books and the things she has organised.")
-
 # ------------------------------------------------------------------ contact
 P["contact.html"] = page("contact.html", "Mumbai, open to relocation",
     "Write <em>to me.</em>",
@@ -361,85 +312,42 @@ P["contact.html"] = page("contact.html", "Mumbai, open to relocation",
     "Contact Harshali Saigal.")
 
 # ------------------------------------------------------------------ home
-# the covers that slide along the shelf: link, cover, title, blurb shown underneath
-CARDS = [
-    ("arifac.html", "arifac", "ARIFAC", "Took a national AML/CFT initiative from an early idea to a platform with its own members, products and revenue."),
-    ("arifac.html#learning", "certs", "Certifications &amp; the LMS", "Set up tiered certifications from scratch: the exams, the LMS vendor and the platform. 500+ have enrolled."),
-    ("arifac.html#finsight", "finsight", "FinSight", "A closed-door forum for the people who sign off on compliance at banks and NBFCs. 8 editions in 5 cities."),
-    ("policy.html", "policy", "Policy &amp; RegTech", "Representations and consultations with RBI, FIU-IND and UIDAI, and a committee I grew from 28 to 76."),
-    ("departurekit.html", "departurekit", "DepartureKit", "My own venture. It began with watching my mother pack for my sister’s move to Dubai, trip after trip."),
-    ("xircls.html", "xircls", "XIRCLS", "Market research and growth work beside the founders of a martech startup."),
-]
-
-
-def belt(copy):
-    hide = ' tabindex="-1" aria-hidden="true"' if copy else ""
-    return "".join(f'<a class="cov" href="{u}" aria-label="{t}" data-t="{t}" data-d="{d}"{hide}>{cover(k)}</a>' for u, k, t, d in CARDS)
-
+shelf = "".join(
+    f'<li><a href="{f}"><span class="stand">{cover(f)}</span><span class="txt"><strong>{t}</strong><span>{d}</span></span></a></li>'
+    for f, t, d in WORK)
 
 HANDME = [
     ("A new line of business with no playbook yet", "ARIFAC started as an idea. It now has members, products and revenue."),
     ("A room of people who need to agree", "Regulators, ministries, banks and fintechs, often around one table."),
-    ("A product that needs designing before you have a designer", "I designed ARIFAC’s website, portals and LMS, and taught myself to code to automate the dull parts."),
+    ("A product that needs designing before you have a designer", "I designed ARIFAC’s website, portals and LMS."),
     ("A revenue model to work out", "Membership, certification, learning, events and partnerships all sit in ARIFAC’s."),
     ("An event that has to go right on the day", "FinSight at Global Fintech Fest 2026, and the WaveX investor track at WAVES 2025."),
 ]
-ask = [f'<div class="c ask w"><h3>{a}</h3><p>{b}</p></div>' for a, b in HANDME]
+handme = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in HANDME)
 
 if HAS_PHOTO:
-    PHOTO = '<div class="c photo"><img class="me" src="' + v("photo.jpg") + '" alt="Harshali Saigal"></div>'
+    PHOTO = f'<div class="photo"><img src="{v("photo.jpg")}" alt="Harshali Saigal"></div>'
+elif PREVIEW:
+    PHOTO = '<button class="photo" data-photo>Your photo goes here<small>Click to try one</small></button>'
 else:
-    PHOTO = f'<a class="c obj stand" href="about.html" aria-label="About me">{cover("about")}</a>'
+    PHOTO = ""
 
 HOME = head("Harshali Saigal · Building new things in fintech and BFSI",
             "Harshali Saigal helped build ARIFAC, India's FIU-IND-backed AML/CFT platform, from an early idea. Product, strategy and growth. Mumbai, open to relocation.") + f'''
 <body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-  {topbar(home=True)}
+  {topbar("index.html")}
   <main id="main">
-    <section class="row hero">
-      <div class="c say w">
-        <h1>I build new things in <b>serious industries.</b></h1>
-        <p>Hi, I’m Harshali. I helped take ARIFAC, India’s FIU-IND-backed platform against money laundering, from an early idea to a platform with 150+ member institutions.</p>
-        <div class="acts"><a class="btn" href="contact.html">Write to me</a><a class="ln" href="about.html">Read about me</a></div>
-      </div>
+    <section class="wrap hero{"" if PHOTO else " solo"}">
+      <div><h1>I build new things in serious industries.</h1>
+        <p class="lead">I’m Harshali. I work in fintech at IAMAI, and I’m looking for my next role in product, strategy or growth.</p>
+        <a class="btn" href="contact.html">Write to me</a></div>
       {PHOTO}
-      {books(.86, "r")}
     </section>
-
-    <section id="work" aria-labelledby="work-h">
-      <div class="row r-run">
-        {books(1, "hide", "lean")}
-        <div class="c run w"><button class="stop" aria-pressed="false">Pause</button><div class="belt">{belt(0)}{belt(1)}</div></div>
-      </div>
-      <div class="row r-blurb">
-        <div class="c say w" id="blurb"><h2 id="work-h">Pick a book to read the full story.</h2><p>ARIFAC is big enough to need three volumes. DepartureKit is the one that’s mine from the idea up.</p></div>
-        {books(.9, "w")}
-      </div>
-    </section>
-
-    <section id="hand" aria-labelledby="hand-h">
-      <div class="row r-hand1"><div class="c obj">{CASE}</div><div class="c say"><h2 id="hand-h">What you could hand me</h2></div>{ask[0]}</div>
-      <div class="row r-hand2">{ask[1]}{ask[2]}{books(1, "hide", "lean")}</div>
-      <div class="row r-hand3">{books(.85, "hide")}{ask[3]}{ask[4]}</div>
-    </section>
-
-    <section class="row r-note" id="notebook">
-      <div class="c say w"><h2>Why do 16 to 24 year olds buy iPhones?</h2><p>For many young buyers the price is part of the appeal. I ran my own survey to find out why, and the paper was published in the NMIMS Journal. Behavioural economics is the lens I keep coming back to.</p><div class="acts"><a class="ln" href="notebook.html">Open the notebook</a></div></div>
-      <div class="c obj">{PHONE}</div>{books(.8)}
-    </section>
-
-    <section class="row r-off" id="off">
-      <div class="c obj">{CUP}</div><div class="c say"><h2>Stationery</h2><p>Good paper, and a pen that writes the way it should.</p></div>
-      <div class="c obj">{CLOTH}</div><div class="c say"><h2>Fashion</h2><p>It runs in my blood. Given the capital, I’d <a href="offduty.html">start my own label</a>.</p></div>
-    </section>
-
-    <section class="row r-write" id="write">
-      <div class="c say w"><h2>Building something new? <b>Write to me.</b></h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><div class="acts">{links_line()}</div></div>{books(.7, "w")}
-    </section>
+    <section class="wrap work" id="work"><h2>What I’ve built</h2><ul class="shelf">{shelf}</ul></section>
+    <section class="wrap hand" id="hand"><h2>What you could hand me</h2><ul>{handme}</ul></section>
+    <section class="close"><div class="wrap"><h2>Building something new?</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p>I’m in Mumbai and open to relocating.</p></div></section>
   </main>
-  {footer()}
-  <script src="{v("script.js")}"></script>
+  {footer()}{'<script src="src/photo-preview.js"></script>' if PREVIEW else ""}
 </body>
 </html>
 '''
@@ -449,4 +357,4 @@ with open(os.path.join(OUT, "index.html"), "w") as fh:
 for f, html_ in P.items():
     with open(os.path.join(OUT, f), "w") as fh:
         fh.write(html_)
-print("wrote", 1 + len(P), "pages;", "photo.jpg in place" if HAS_PHOTO else "no photo.jpg yet, the About me book stands in")
+print("wrote", 1 + len(P), "pages;", "photo in place" if HAS_PHOTO else "PREVIEW with empty photo space: rebuild without --preview before publishing" if PREVIEW else "no photo.jpg, text-only first screen")
