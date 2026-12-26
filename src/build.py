@@ -146,14 +146,14 @@ P["about.html"] = page("about.html", "About",
     [("Now", "Senior Executive, IAMAI"), ("Based in", "Mumbai, open to relocation"), ("Looking for", "Product, strategy or growth, close to a founder")],
     f'''
     {h2("01", "What I care about")}
-    <p>I like taking something complicated and making it feel simple for the person on the other side. At ARIFAC that meant a certification programme, a learning platform and member portals for compliance teams across India. I designed them myself, and that’s where I fell in love with product design.</p>
+    <p>I like taking something complicated and making it feel simple for the person on the other side. At ARIFAC that meant designing the member portal and redesigning the learning platform that compliance teams across India use. That’s where I fell in love with product design.</p>
 
     {h2("02", "How I think")}
     <p>I studied liberal arts so I could take economics, marketing and psychology together. Behavioural economics is where they meet, and it’s still the lens I use most: people rarely choose the way the models say they will, and the interesting work is in finding out why. I keep what I write about it in <a href="notebook.html">the notebook</a>.</p>
 
     {h2("03", "How I work")}
     {aside("Best at", "the stage before anyone has decided what the thing is")}
-    <p>I like the early, unclear stage best. At ARIFAC I owned the whole thing: the revenue model, the relationships with regulators and members, the vendors, the events and the screens people log into. When something was slow and repetitive, I taught myself enough code to automate it.</p>
+    <p>I like the early, unclear stage best. At ARIFAC I worked across all of it: the revenue model, the relationships with regulators and members, the vendors, the events and the screens people log into. When something was slow and repetitive, I taught myself enough code to automate it.</p>
     <p>I work best close to the person making the decisions. At XIRCLS that was the founders. At IAMAI it’s been regulators, ministries and the CXOs of banks and fintechs.</p>
 
     {h2("04", "Education")}
@@ -205,8 +205,8 @@ P["arifac.html"] = page("arifac.html", "IAMAI · February 2025 – now",
     <p>All of the ₹3 Cr+ has come in since we took over, and certification and training is the biggest part of it.</p>
 
     {h2("03", "Designing the portal and the LMS", "learning")}
-    {aside("500+", "people enrolled in certifications so far")}
-    <p>The website, the member portal and the LMS were completely mine. We couldn’t let just anybody sign up for a certification. A person has to be nominated by their organisation, and only by the principal officer or whoever heads learning there. So I designed it as two separate journeys.</p>
+    {aside("About 70", "member institutions have taken up training and certification")}
+    <p>I built the website and the member portal, and redesigned the LMS we got from an outside vendor. We couldn’t let just anybody sign up for a certification. A person has to be nominated by their organisation, and only by the principal officer or whoever heads learning there. So I designed it as two separate journeys.</p>
     <p>The organisation gets a portal, where it can nominate people, use our resources, and join working groups and virtual events. The learner gets the LMS, which takes them from the course to the quizzes to the final exam. I worked out what each step should look like, including the exam itself, and then we built it with a vendor and our tech and content teams.</p>
     <p>I don’t come from a technical background, and this is how I got into product design. I also taught myself some code so we could automate the routine work.</p>
 
