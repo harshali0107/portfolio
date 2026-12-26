@@ -66,10 +66,10 @@
 
   function lay() {
     const box = main.getBoundingClientRect(), W = box.width, at = s => { const r = document.querySelector(s).getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top }; };
-    const b = at('.ball'), work = at('#work'), hand = at('#hand'), close = at('.close'), g = at('.squares'), gut = at('#work').l;
+    const b = at('.ball'), work = at('#work'), close = at('.close'), g = at('.squares'), gut = at('#work').l;
     const L = gut / 2, R = W - gut / 2, small = W < 700, r = small ? 13 : 26, c = small ? 11 : 24;
     const loop = (x, y, d) => `L${x} ${y}c${d * r * 1.7} 0 ${d * r * 1.7} ${-2 * r} 0 ${-2 * r}c${-d * r * 1.7} 0 ${-d * r * .8} ${2 * r} ${d * r * 2.2} ${2 * r}`;
-    const y1 = work.t - (small ? 30 : 46), y2 = hand.t - (small ? 26 : 52), x0 = b.l + (b.r - b.l) * .5;
+    const y1 = work.t - (small ? 30 : 46), y2 = close.t - (small ? 34 : 58), x0 = b.l + (b.r - b.l) * .5;
     svg.setAttribute('viewBox', `0 0 ${W} ${main.scrollHeight}`); svg.style.height = main.scrollHeight + 'px';
     const d = `M${x0} ${b.b - (b.b - b.t) * .14}C${x0} ${b.b + 40} ${x0 + 30} ${y1} ${x0 - 40} ${y1}`
       + loop(W * .52, y1, -1) + loop(W * .3, y1, -1) + `L${L + c} ${y1}Q${L} ${y1} ${L} ${y1 + c}L${L} ${y2 - c}Q${L} ${y2} ${L + c} ${y2}`
@@ -77,7 +77,7 @@
     strand.setAttribute('d', d); twist.setAttribute('d', d);
     total = strand.getTotalLength(); table = [];
     for (let l = 0, top = 0; l <= total; l += 16) { top = Math.max(top, strand.getPointAtLength(l).y); table.push([l, top]); }
-    void close; if (still) { drawn = total; paint(); } else wake();
+    if (still) { drawn = total; paint(); } else wake();
   }
   function paint() {
     strand.style.strokeDasharray = `${drawn} ${total + 9}`;

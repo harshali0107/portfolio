@@ -322,18 +322,10 @@ P["contact.html"] = page("contact.html", "Mumbai, open to relocation",
     "Contact Harshali Saigal.")
 
 # ------------------------------------------------------------------ home
-shelf = "".join(
+BUILT = ("arifac.html", "departurekit.html")
+shelf = lambda built: "".join(
     f'<li><a href="{f}"><span class="stand">{cover(f)}</span><span class="txt"><strong>{t}</strong><span>{d}</span></span></a></li>'
-    for f, t, d in WORK)
-
-HANDME = [
-    ("A new line of business with no playbook yet", "ARIFAC had no members, products or income when we got it. It has all three now."),
-    ("A room of people who need to agree", "Regulators, ministries, banks and fintechs, often around one table."),
-    ("A product that needs designing before you have a designer", "I designed ARIFAC’s website, portals and LMS."),
-    ("A revenue model to work out", "Membership, certification, learning, events and partnerships all sit in ARIFAC’s."),
-    ("An event that has to go right on the day", "FinSight at Global Fintech Fest 2026, and the WaveX investor track at WAVES 2025."),
-]
-handme = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in HANDME)
+    for f, t, d in WORK if (f in BUILT) == built)
 
 if HAS_PHOTO:
     PHOTO = f'<div class="photo"><img src="{v("photo.jpg")}" alt="Harshali Saigal"></div>'
@@ -371,19 +363,18 @@ BLANKET = f'''<section class="blanket" id="blanket"><div class="wrap make">
       <div class="sample"></div></div>
       <div class="wrap"><div class="squares"></div></div></section>'''
 
-HOME = head("Harshali Saigal · Building new things in fintech and BFSI",
-            "Harshali Saigal took ARIFAC, India's FIU-IND-backed AML/CFT industry body, from zero members to 150+ and ₹3 crore in revenue. Looking to work with a founder in Mumbai, Bangalore or Dubai.") + f'''
+HOME = head("Harshali Saigal",
+            "Harshali Saigal runs an anti-money laundering body for India's banks, NBFCs and fintechs at IAMAI. Looking to work with a founder in Mumbai, Bangalore or Dubai.") + f'''
 <body class="home">
   {topbar("index.html")}
   <main id="main">
     <section class="wrap hero{"" if PHOTO else " yarn"}">
-      <div><h1>I took ARIFAC from zero members to 150+, and ₹3 crore in revenue.</h1>
-        <p class="lead">I’m Harshali. ARIFAC is an anti-money laundering body for India’s banks, NBFCs and fintechs, and I’ve run it at IAMAI with our group director for growth since February 2025. Next, I want to do this kind of work directly with a founder, in Mumbai, Bangalore or Dubai.</p>
+      <div><h1>Hello, I’m Harshali.</h1>
+        <p class="lead">At IAMAI, I run an anti-money laundering body for India’s banks, NBFCs and fintechs, with our group director for growth. Next, I want to do this kind of work directly with a founder, in Mumbai, Bangalore or Dubai.</p>
         <a class="btn" href="contact.html">Write to me</a></div>
       {PHOTO or ball()}
     </section>
-    <section class="wrap work" id="work"><h2>What I’ve built</h2><ul class="shelf">{shelf}</ul></section>
-    <section class="wrap hand" id="hand"><h2>What you could hand me</h2><ul>{handme}</ul></section>
+    <section class="wrap work" id="work"><div><h2>What I’ve built</h2><ul class="shelf">{shelf(True)}</ul></div><div><h2>What I’ve worked on</h2><ul class="shelf">{shelf(False)}</ul></div></section>
     <section class="close"><div class="wrap"><h2>Building something new?</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p>I’m in Mumbai and open to Bangalore or Dubai.</p></div></section>
     {BLANKET}
   </main>
