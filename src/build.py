@@ -342,22 +342,52 @@ elif PREVIEW:
 else:
     PHOTO = ""
 
+
+
+# ------------------------------------------------------------------ the yarn: a ball on the first screen, a blanket at the end
+def ball():
+    def wraps(angle, rows, bulge, step=17):
+        out = "".join(f'<path d="M20 {200 + k * step}Q200 {200 + k * step + bulge} 380 {200 + k * step}" stroke="{c}" stroke-width="{w}"/>'
+                      for k in rows for c, w in (("#2746a4", 18), ("#2f57c4", 14), ("#4a72de", 4)))
+        return f'<g transform="rotate({angle} 200 200)">{out}</g>'
+    return ('<svg class="ball" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="round"><circle cx="200" cy="200" r="165"/></clipPath></defs>'
+            '<g transform="rotate(38 200 200)"><rect x="191" y="-32" width="18" height="464" rx="9" fill="#f0a63a"/><path d="M191 -8l12 9v12l-12 -5z" fill="#fff"/></g>'
+            '<g class="wool"><g clip-path="url(#round)" fill="none"><circle cx="200" cy="200" r="165" fill="#2746a4"/>'
+            + wraps(24, range(-12, 13), 60) + wraps(-52, range(-4, 6), -70) + wraps(78, range(-3, 3), 80) + wraps(8, range(1, 6), 50) + '</g></g></svg>')
+
+
+YARNS = [("cobalt", "#2f57c4"), ("ink", "#15182b"), ("sky", "#a9c0f2"), ("marigold", "#f0a63a"), ("pink", "#e58ba9"), ("green", "#3f7d5a"), ("red", "#cf4632"), ("cream", "#f3dfae")]
+
+
+def picker(name, chosen):
+    dots = "".join(f'<label><input type="radio" name="{name.lower()}" value="{n}" aria-label="{n}"{" checked" if n == chosen else ""}><i style="--y:{c}"></i></label>' for n, c in YARNS)
+    return f'<fieldset><legend>{name}</legend><div class="swatches">{dots}</div></fieldset>'
+
+
+BLANKET = f'''<section class="blanket" id="blanket"><div class="wrap make">
+      <div><h2>Don’t leave without adding a square</h2>
+        <p class="lead">I’m fond of crochet, stationery and fashion, and I’m usually picking up something new. So this page ends in a blanket. Pick three colours and it’ll crochet itself.</p>
+        <form>{picker("Centre", "marigold")}{picker("Middle", "pink")}{picker("Edge", "cobalt")}<button class="btn">Add my square</button><p role="status"></p></form></div>
+      <div class="sample"></div></div>
+      <div class="wrap"><div class="squares"></div></div></section>'''
+
 HOME = head("Harshali Saigal · Building new things in fintech and BFSI",
             "Harshali Saigal took ARIFAC, India's FIU-IND-backed AML/CFT industry body, from zero members to 150+ and ₹3 crore in revenue. Looking to work with a founder in Mumbai, Bangalore or Dubai.") + f'''
 <body class="home">
   {topbar("index.html")}
   <main id="main">
-    <section class="wrap hero{"" if PHOTO else " solo"}">
+    <section class="wrap hero{"" if PHOTO else " yarn"}">
       <div><h1>I took ARIFAC from zero members to 150+, and ₹3 crore in revenue.</h1>
         <p class="lead">I’m Harshali. ARIFAC is an anti-money laundering body for India’s banks, NBFCs and fintechs, and I’ve run it at IAMAI with our group director for growth since February 2025. Next, I want to do this kind of work directly with a founder, in Mumbai, Bangalore or Dubai.</p>
         <a class="btn" href="contact.html">Write to me</a></div>
-      {PHOTO}
+      {PHOTO or ball()}
     </section>
     <section class="wrap work" id="work"><h2>What I’ve built</h2><ul class="shelf">{shelf}</ul></section>
     <section class="wrap hand" id="hand"><h2>What you could hand me</h2><ul>{handme}</ul></section>
-    <section class="close"><div class="wrap"><h2>Building something new?</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p>I’m in Mumbai and open to relocating.</p></div></section>
+    <section class="close"><div class="wrap"><h2>Building something new?</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p>I’m in Mumbai and open to Bangalore or Dubai.</p></div></section>
+    {BLANKET}
   </main>
-  {footer()}{'<script src="src/photo-preview.js"></script>' if PREVIEW else ""}
+  {footer()}<script src="{v("yarn.js")}"></script>{'<script src="src/photo-preview.js"></script>' if PREVIEW else ""}
 </body>
 </html>
 '''

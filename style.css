@@ -51,3 +51,23 @@ h1,h2{font-family:var(--disp);font-weight:400;line-height:1.06;letter-spacing:-.
 /* inner pages: the facts sit beside the story, under the cover */
 @media(min-width:901px){.read:has(.meta){display:grid;grid-template-columns:1fr 250px;gap:80px;align-items:start}.read .meta{grid-area:1/2;grid-template-columns:1fr;margin:0;border-bottom:0;position:sticky;top:30px}.read .prose{grid-area:1/1}}
 @media(max-width:680px){.shelf .stand{padding:16px 14px 0}.shelf .txt{padding:0}}
+
+/* ---------- home: a ball of yarn that unwinds down the page into a blanket (yarn.js) ---------- */
+.home main{position:relative;overflow-x:clip}.home main .wrap{position:relative;z-index:2}
+.thread{position:absolute;inset:0 0 auto;width:100%;z-index:1;pointer-events:none}.thread path{fill:none;stroke-linejoin:round;stroke-width:8}.strand{stroke:#4a72de}.twist{stroke:#2746a4}
+.hero.yarn{grid-template-columns:1fr 330px;gap:50px;padding-block:84px 170px}.hero.yarn h1{font-size:clamp(42px,5.4vw,74px)}
+.ball{display:block;width:100%;height:auto;overflow:visible}.wool{transform-origin:200px 200px}
+.home .hand{padding-bottom:110px}
+.blanket{background:#eef2fb;padding-block:96px 0}.make{display:grid;grid-template-columns:1.15fr 1fr;gap:40px 90px;align-items:center}
+.blanket .lead{margin-top:16px;max-width:27em}.blanket form{margin-top:30px}.blanket fieldset{border:0;padding:0;display:flex;align-items:center;gap:16px;margin-top:8px}
+.blanket legend{float:left;width:74px;font-weight:500}.swatches{display:flex;flex-wrap:wrap}.swatches label{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.swatches input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.swatches i{width:28px;height:28px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px #15182b33}
+.swatches input:checked+i{box-shadow:0 0 0 3px #eef2fb,0 0 0 6px var(--ink)}.swatches input:focus-visible+i{outline:3px solid var(--blue);outline-offset:8px}
+.blanket button{border:0;font:700 18px "Albert Sans",sans-serif;cursor:pointer;margin-top:24px}.blanket [role=status]{min-height:1.6em;margin-top:12px;color:var(--mute)}
+.sample svg{display:block;width:min(100%,390px);margin-inline:auto;transform:rotate(-4deg)}.st{transition:fill .3s}
+.squares{display:grid;grid-template-columns:repeat(9,1fr);margin-top:56px;padding-bottom:72px}.squares svg{display:block;width:100%;background:#fff}.slot{aspect-ratio:1;border:3px dashed #a9b7dc;margin:5px;border-radius:8px}
+.fresh .st{animation:stitch .28s both cubic-bezier(.3,1.5,.6,1)}@keyframes stitch{from{opacity:0}to{opacity:1}}
+@media(max-width:1000px){.make{grid-template-columns:1fr}.sample svg{width:170px;margin:0}.squares{grid-template-columns:repeat(6,1fr)}.hero.yarn{grid-template-columns:1fr 230px;gap:30px}}
+@media(max-width:680px){.thread path{stroke-width:5}.hero.yarn{grid-template-columns:1fr;padding-block:30px 92px;gap:20px}.hero.yarn h1{font-size:44px}.hero.yarn .ball{width:170px;justify-self:end}.blanket{padding-top:64px}.blanket fieldset{flex-direction:column;align-items:start;gap:2px;margin-top:14px}.blanket legend{float:none;width:auto}.swatches{margin-left:-8px}.squares{grid-template-columns:repeat(4,1fr);margin-top:36px}}
+@media(max-width:380px){.hero.yarn h1{font-size:39px}.swatches label{width:40px}}
+@media(prefers-reduced-motion:reduce){.fresh .st{animation:none}}
