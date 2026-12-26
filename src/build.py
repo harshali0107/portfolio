@@ -32,8 +32,8 @@ TITLES = {"about.html": "About", "arifac.html": "ARIFAC", "policy.html": "Policy
 
 # the four books: file, title, one line, when
 WORK = [
-    ("arifac.html", "ARIFAC", "India’s FIU-IND-backed platform against money laundering. I helped take it from an early idea to 150+ member institutions."),
-    ("policy.html", "Policy &amp; RegTech", "Consultations with RBI, FIU-IND and UIDAI, and a RegTech committee I grew from 28 members to 76."),
+    ("arifac.html", "ARIFAC", "An industry body against money laundering that had no members when it came to us. It has 150+ now."),
+    ("policy.html", "Policy &amp; RegTech", "I get companies and regulators talking to each other, and I lead a RegTech committee that’s gone from 28 members to 76."),
     ("departurekit.html", "DepartureKit", "My own venture: ready-packed kits for students and professionals moving abroad."),
     ("xircls.html", "XIRCLS", "Market research and growth, working beside the founders of a martech startup."),
 ]
@@ -190,52 +190,62 @@ P["about.html"] = page("about.html", "About",
     "About Harshali Saigal: builds new programmes and products in Indian fintech and BFSI. Mumbai, open to relocation.")
 
 # ------------------------------------------------------------------ arifac
-P["arifac.html"] = page("arifac.html", "IAMAI · 2024 – now",
-    "ARIFAC, <em>from an early idea to a national platform.</em>",
-    "ARIFAC is the FIU-IND-backed alliance through which India’s banks, NBFCs, payment companies and fintechs work together against money laundering and terror financing. I’ve helped build it from the start.",
-    [("Role", "Senior Executive, promoted from Executive"), ("Members", "150+ reporting entities"), ("Revenue", "₹3 Cr+, with a ₹10 Cr pipeline for <span style=\"white-space:nowrap\">FY 2026–27</span>")],
+P["arifac.html"] = page("arifac.html", "IAMAI · February 2025 – now",
+    "ARIFAC, <em>from zero members to 150+.</em>",
+    "ARIFAC is the industry body for institutions that have to report suspicious transactions to FIU-IND, the government’s financial intelligence unit. That’s banks, NBFCs and payment companies, but also crypto platforms, money changers and dealers in precious metals.",
+    [("Role", "Senior Executive, promoted June 2025"), ("Members", "0 to 150+ institutions"), ("Revenue", "₹3 Cr+ since February 2025, with a ₹10 Cr pipeline for <span style=\"white-space:nowrap\">FY 2026–27</span>")],
     f'''
-    {h2("01", "The starting point")}
-    <p>The institutions that report financial crime under India’s anti-money-laundering law needed one place to build skills, compare notes and talk to regulators. How well they do that is part of how India is judged against FATF’s global standards. When I picked ARIFAC up it was an early idea with that brief and not much else.</p>
+    {h2("01", "What we started with")}
+    <p>FIU-IND had set ARIFAC up around India’s last FATF evaluation, which is when the global anti-money laundering body checks how well a country is doing. It came to us at IAMAI in February 2025, because we’d already worked with FIU-IND for a long time. At that point it had a steering committee and had run a few basic virtual sessions. It had no official members, no income and no certifications.</p>
+    <p>Our group director for growth and I have run it since. The final go-ahead was his, but we talked everything through, and nobody ever told me something wasn’t my job. The ideas and the execution were mostly my bit.</p>
 
-    {h2("02", "A model that pays for itself")}
-    <p>I helped shape how ARIFAC earns: membership, certification, learning programmes, events and partnerships. Each one gives a different kind of institution a reason to join. Today ARIFAC has more than 150 member institutions and ₹3 Cr+ in revenue, with a ₹10 Cr pipeline for FY 2026–27.</p>
+    {h2("02", "Members first, then training")}
+    <p>The plan from the start was that membership would be the way in and training would bring in most of the money. A new body needs its members in the room before anyone will pay for its courses, so we made the first year free for institutions that were already members of IAMAI or the Indian Banks’ Association. That took away the main reason to wait, and it put us in front of the people who’d later nominate their teams for training. We started with the steering committee and the people we already knew, and then went to institutions we had no connection with.</p>
+    <p>The hard part was that good AML certifications already existed, so people could fairly ask why they needed ours. What nobody else had was FIU-IND, which backs ARIFAC and sits with us as an observer. Members also get the working groups and the policy work, which a course on its own can’t give them.</p>
+    <p>All of the ₹3 Cr+ has come in since we took over, and certification and training is the biggest part of it.</p>
 
-    {h2("03", "Certifications and the learning platform", "learning")}
-    {aside("500+", "professionals enrolled so far")}
-    <p>I led ARIFAC’s capacity-building work, including formal, tiered AML/CFT certifications, and set up everything behind them from scratch: designing the exams, choosing the LMS vendor and building the learning platform with our tech and content teams.</p>
-    <p>I also designed the ARIFAC website, the member portals and the LMS. The people using them are compliance officers fitting a course into a full working day, so every unnecessary step loses someone. Working on those screens is how I fell for product design, and I taught myself to code along the way to automate the routine work.</p>
+    {h2("03", "Designing the portal and the LMS", "learning")}
+    {aside("500+", "people enrolled in certifications so far")}
+    <p>The website, the member portal and the LMS were completely mine. We couldn’t let just anybody sign up for a certification. A person has to be nominated by their organisation, and only by the principal officer or whoever heads learning there. So I designed it as two separate journeys.</p>
+    <p>The organisation gets a portal, where it can nominate people, use our resources, and join working groups and virtual events. The learner gets the LMS, which takes them from the course to the quizzes to the final exam. I worked out what each step should look like, including the exam itself, and then we built it with a vendor and our tech and content teams.</p>
+    <p>I don’t come from a technical background, and this is how I got into product design. I also taught myself some code so we could automate the routine work.</p>
 
     {h2("04", "FinSight", "finsight")}
-    <p>FinSight is ARIFAC’s closed-door forum for the people who sign off on compliance: chief compliance officers, chief risk officers, principal officers and designated directors of banks, NBFCs and payment system operators. It has run 8 editions across 5 cities. At Global Fintech Fest 2026 I hosted it, ran the agenda, speakers and attendees, and led a team of four to eight.</p>
+    <p>FinSight is a closed-door forum we run for the people who are answerable for compliance and risk at banks, NBFCs and payment system operators. We’ve done 8 editions in 5 cities. At Global Fintech Fest 2026 I hosted it and handled the agenda, the speakers and the attendees, with a team of four to eight people.</p>
 
-    {h2("05", "Regulators and working groups")}
-    <p>I built ARIFAC’s regulatory engagement track and six working groups on sanctions screening, due diligence, transaction monitoring and mule-account risk, where institutions work through the hard parts of compliance together.</p>
-
-    <blockquote>Most of the job is getting a regulator, a bank and a fintech to want the same outcome. They rarely start in the same place.</blockquote>
+    {h2("05", "What I’d do differently")}
+    <p>We set up six working groups, on things like sanctions screening, due diligence, transaction monitoring and mule accounts, and I think we did too much at once. If I did it again I’d first ask the industry what it needed the most help with, and then split that into problems that need a regulator and problems that need technology. That way, for each one, we could have had the right regulator, the right experts and the right technology companies in the same room. I think we’d have got more out of it.</p>
     ''',
-    "How Harshali helped build ARIFAC, India's FIU-IND-backed AML/CFT platform, from an early idea to 150+ member institutions.")
+    "How Harshali took ARIFAC, India's FIU-IND-backed AML/CFT industry body, from zero members to 150+ institutions and ₹3 crore in revenue.")
 
 # ------------------------------------------------------------------ policy
 P["policy.html"] = page("policy.html", "Fintech Convergence Council · 2024 – now",
     "Policy <em>and RegTech.</em>",
-    "Alongside ARIFAC, I work on the policy side of Indian fintech. Seeing a regulation while it’s still a draft means I build for where the rules are going.",
+    "This is where I started at IAMAI, in June 2024. I work with the companies that sell KYC, identity, fraud and compliance technology to banks and lenders, and I help them and the regulators understand each other.",
     [("Team", "Fintech Convergence Council, IAMAI"), ("Committees", "RegTech; Credit Bureaus"), ("Years", "June 2024 – now")],
     f'''
     {h2("01", "The RegTech Committee")}
     {aside("28 → 76", "members since I took it on")}
-    <p>I lead the RegTech Committee of the Fintech Convergence Council. I grew it from 28 members to 76 and split it into sub-groups on identity and privacy, cybersecurity, financial crime and sanctions screening, so members spend their time on the problems they actually share. I also manage the Credit Bureaus Committee, which takes up policy issues between the bureaus and the lending industry.</p>
+    <p>Most of the growth came from staying in touch with people. I kept talking to companies until they were comfortable telling me what was actually going on, where they were stuck with a regulator, or with their own clients, who are mostly banks, NBFCs and payment companies.</p>
+    <p>I also split the committee into smaller groups by what the companies do: identity and privacy, cybersecurity, financial crime, and sanctions screening. After that it was much clearer who needed to be in which conversation. Some members also joined for the access they get at Global Fintech Fest and our regulatory offsites, and that’s a fair reason too.</p>
 
-    {h2("02", "Writing to regulators")}
-    <p>I’ve drafted and submitted more than 12 policy representations and consultation responses, on co-lending, KYC and CKYCR, merchant KYC, mule accounts, Aadhaar and the DPDP Rules 2025.</p>
+    {h2("02", "Making audits less painful")}
+    <p>Banks and lenders have to audit the technology companies they work with, and it takes a lot of time, people and money on both sides. You can’t go to a regulator and ask for fewer audits, because the audit is there for a good reason. So what we’re working on is a standard: clear guidelines on what to check and how to check it. The audit still happens, and it takes less out of everybody.</p>
+    <p>We’re setting up a working committee for this with people from the industry, former bankers and former RBI officials. It’ll go through a few rounds of consultation first, and then we’ll take it to the regulator.</p>
+    <p>A lot of my work goes like this. I listen to what the industry wants, and then work out a version of it that also protects the customer, because that’s what a regulator has to care about.</p>
 
-    {h2("03", "In the room")}
-    <p>I’ve facilitated more than 30 consultations and roundtables, including an RBI workshop on the Unified Lending Interface, a UIDAI roundtable on OVSE, DigiLocker and mAadhaar, and closed-door sessions between FIU-IND and technology service providers. With FIU-IND I run industry working groups on a RegTech sandbox, the negative merchant database, red-flag indicators, suspicious transaction reporting and audit standards for LSPs and TSPs.</p>
+    {h2("03", "Working through the DPDP Rules")}
+    <p>When the draft data protection rules came out, and again when they were final, companies had a lot of questions about what applied to them and how to implement it. I went back and forth with them to separate what needed clarifying from what was a real problem. We also ran hands-on workshops by sector, for digital lending, wealthtech, insurtech and regtech, using their own use cases.</p>
+
+    {h2("04", "The rest of the policy work")}
+    <p>I’ve drafted and submitted 12+ policy responses, on co-lending, KYC and CKYCR, merchant KYC, mule accounts, Aadhaar and the DPDP Rules 2025. I’ve also facilitated 30+ consultations and roundtables, including an RBI workshop on the Unified Lending Interface and a UIDAI roundtable on offline Aadhaar verification, DigiLocker and mAadhaar.</p>
+    <p>With FIU-IND, I’ve run industry working groups on a sandbox for RegTechs, a shared database of bad merchants, red-flag indicators and suspicious transaction reporting. I also manage the Credit Bureaus Committee, which takes up policy issues between the bureaus and lenders.</p>
+    <p>These are the regulators, ministries and agencies I’ve worked with:</p>
     <p class="chips"><span>RBI</span><span>FIU-IND</span><span>UIDAI</span><span>CERSAI</span><span>I4C</span><span>MEA</span><span>DFS</span><span>DEA</span><span>MeitY</span><span>DoT</span><span>NeGD</span><span>UNODC</span></p>
 
-    {h2("04", "Global Fintech Fest and WAVES", "events")}
-    <p>FCC co-organises Global Fintech Fest. I’ve facilitated several editions of its Fintech and Payment Product Showcase with embassies and the Ministry of External Affairs, along with invite-only roundtables and international delegations.</p>
-    <p>At WAVES 2025 I ran the WaveX investor pitching track with the Ministry of Information and Broadcasting, from finding and bringing in the investors and evaluating startups to running it on the ground.</p>
+    {h2("05", "Global Fintech Fest and WAVES", "events")}
+    <p>Our council co-organises Global Fintech Fest. I’ve worked on several editions of its Fintech and Payment Product Showcase, which we do with embassies and the Ministry of External Affairs, and on the invite-only roundtables and international delegations.</p>
+    <p>At WAVES 2025 I ran the WaveX investor pitching track with the Ministry of Information and Broadcasting. I found the investors and got them to come, evaluated the startups, and ran it on the ground.</p>
     ''',
     "Harshali's policy and RegTech work at IAMAI's Fintech Convergence Council.")
 
@@ -317,7 +327,7 @@ shelf = "".join(
     for f, t, d in WORK)
 
 HANDME = [
-    ("A new line of business with no playbook yet", "ARIFAC started as an idea. It now has members, products and revenue."),
+    ("A new line of business with no playbook yet", "ARIFAC had no members, products or income when we got it. It has all three now."),
     ("A room of people who need to agree", "Regulators, ministries, banks and fintechs, often around one table."),
     ("A product that needs designing before you have a designer", "I designed ARIFAC’s website, portals and LMS."),
     ("A revenue model to work out", "Membership, certification, learning, events and partnerships all sit in ARIFAC’s."),
@@ -333,13 +343,13 @@ else:
     PHOTO = ""
 
 HOME = head("Harshali Saigal · Building new things in fintech and BFSI",
-            "Harshali Saigal helped build ARIFAC, India's FIU-IND-backed AML/CFT platform, from an early idea. Product, strategy and growth. Mumbai, open to relocation.") + f'''
+            "Harshali Saigal took ARIFAC, India's FIU-IND-backed AML/CFT industry body, from zero members to 150+ and ₹3 crore in revenue. Looking to work with a founder in Mumbai, Bangalore or Dubai.") + f'''
 <body class="home">
   {topbar("index.html")}
   <main id="main">
     <section class="wrap hero{"" if PHOTO else " solo"}">
-      <div><h1>I build new things in serious industries.</h1>
-        <p class="lead">I’m Harshali. I work in fintech at IAMAI, and I’m looking for my next role in product, strategy or growth.</p>
+      <div><h1>I took ARIFAC from zero members to 150+, and ₹3 crore in revenue.</h1>
+        <p class="lead">I’m Harshali. ARIFAC is an anti-money laundering body for India’s banks, NBFCs and fintechs, and I’ve run it at IAMAI with our group director for growth since February 2025. Next, I want to do this kind of work directly with a founder, in Mumbai, Bangalore or Dubai.</p>
         <a class="btn" href="contact.html">Write to me</a></div>
       {PHOTO}
     </section>
